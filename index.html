@@ -18,19 +18,21 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto;width:100%}
 body{font-family:var(--font);background:
   radial-gradient(circle at 8% 28%,rgba(58,78,128,.1),transparent 28rem),
   radial-gradient(circle at 94% 62%,rgba(243,146,32,.09),transparent 30rem),
   linear-gradient(180deg,#F3F5F9 0%,#F8FAFD 48%,#E9EEF7 100%);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.wrap{width:min(100% - 48px,1280px);margin:0 auto}
+.wrap{width:min(100% - clamp(32px,5vw,96px),1840px);margin:0 auto}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- 查詢區（頁首） ---------- */
 .hero{position:relative;background:linear-gradient(135deg,var(--navy) 0%,#102956 58%,var(--navy-2) 100%);color:#fff;padding:24px 0;overflow:hidden;isolation:isolate}
 .hero::after{content:"";position:absolute;z-index:-2;inset:auto 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(58,78,128,.32));pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:minmax(420px,.9fr) minmax(560px,1.1fr);gap:38px;align-items:end}
+.hero-grid{display:grid;grid-template-columns:minmax(420px,1fr) minmax(560px,1.1fr);gap:clamp(28px,4vw,64px);align-items:end}
 .hero-copy{min-width:0}
 .stats-panel{display:grid;gap:10px;align-self:stretch}
 .stats-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;min-height:76px}
@@ -53,7 +55,7 @@ button,input,select{font:inherit;color:inherit}
 .org{font-size:14px;color:#AEB9D3;margin:0 0 8px}
 .hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:900;letter-spacing:.04em;margin:0 0 6px;line-height:1.25}
 .hero .lead{margin:0 0 18px;color:#D4DBEA;max-width:40em}
-.search{position:relative;max-width:680px}
+.search{position:relative;max-width:820px}
 .search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--navy-3);pointer-events:none}
 .search input{width:100%;height:60px;border:0;border-radius:var(--radius-lg);padding:0 52px 0 54px;font-size:19px;background:#fff;color:var(--ink);box-shadow:0 0 0 4px rgba(243,146,32,0)}
 .search input:focus{outline:none;box-shadow:0 0 0 4px var(--orange)}
@@ -74,6 +76,8 @@ button,input,select{font:inherit;color:inherit}
 .verdict.is-both .line{color:var(--navy)}
 .verdict.is-missing .line{color:var(--orange-ink)}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.results{grid-template-columns:repeat(auto-fit,minmax(min(100%,640px),1fr))}
+.results .notice{grid-column:1/-1}
 .slot{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:2px solid var(--navy);background:#F6F8FC}
 .slot .mark{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--navy);color:#fff}
 .slot b{display:block;font-size:16px}
@@ -103,7 +107,7 @@ section.block{margin-top:32px}
 .btn:hover{background:var(--navy);color:#fff}
 .count{font-size:14px;color:var(--muted);margin:0 0 8px}
 
-.table-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:auto;max-height:min(620px,calc(100vh - 210px))}
+.table-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:auto;max-height:max(420px,calc(100vh - 220px))}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
 th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 thead th{background:var(--navy);color:#fff;font-weight:500;position:sticky;top:0}
@@ -130,6 +134,9 @@ footer{margin-top:64px;padding:30px 0 34px;background:linear-gradient(135deg,var
 footer p{margin:0 0 6px;max-width:60em}
 footer p:last-child{margin-bottom:0}
 footer strong{color:#fff;font-size:15px}
+footer .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px}
+footer .updated{margin:0;font-size:13px;color:#98A5C2;white-space:nowrap}
+footer .updated:empty{display:none}
 
 .loading{color:#AEB9D3}
 @media (max-width:1100px) and (min-width:721px){
@@ -159,8 +166,6 @@ footer strong{color:#fff;font-size:15px}
   .slots{grid-template-columns:1fr}
   .seg{display:flex;width:100%}
   .seg button{flex:1;padding:7px 8px}
-  .meta .sep{display:none}
-  .meta .upd{display:block}
   .toolbar .spacer{display:none}
   section.block{margin-top:28px}
 }
@@ -244,9 +249,12 @@ footer strong{color:#fff;font-size:15px}
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><strong>資料維護人員</strong></p>
-    <p id="contactText"></p>
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong>資料維護人員</strong></p>
+      <p id="contactText"></p>
+    </div>
+    <p class="updated num" id="updated"></p>
   </div>
 </footer>
 
@@ -261,6 +269,9 @@ const CONTACTS = [
   { course: '一般醫學臨床教師資格', who: '教學部 黃貞琳 教學行政管理員', ext: '57427' },
 ];
 const MAX_CARDS = 6;
+
+// 頁尾「最後更新」：取 GitHub 儲存庫最近一次 commit 的時間（非瀏覽者開啟網頁的時間）
+const GITHUB_REPO = 'Luyun1224/promotion_for_physicians';
 
 /* ================= 狀態 ================= */
 const state = { cfg: null, people: [], course: 'all', dept: 'all', year: 'all' };
@@ -432,8 +443,39 @@ function exportCSV() {
   URL.revokeObjectURL(a.href);
 }
 
+/* ================= 最後更新時間（GitHub commit） ================= */
+function fmtTaipei(iso) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).formatToParts(new Date(iso)).map(x => [x.type, x.value]));
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
+async function loadLastUpdated() {
+  const KEY = 'lastCommit:' + GITHUB_REPO, TTL = 30 * 60 * 1000; // 快取 30 分鐘，避免超過 GitHub API 次數限制
+  let iso = null;
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (c && Date.now() - c.t < TTL) iso = c.iso;
+  } catch (_) {}
+  if (!iso) {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/commits?per_page=1`, { headers: { Accept: 'application/vnd.github+json' } });
+      if (res.ok) {
+        const [c] = await res.json();
+        iso = c?.commit?.committer?.date || c?.commit?.author?.date || null;
+        if (iso) try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), iso })); } catch (_) {}
+      }
+    } catch (_) {}
+  }
+  // 取不到就不顯示，避免出現誤導的時間
+  $('updated').textContent = iso ? `網頁最後更新：${fmtTaipei(iso)}` : '';
+}
+
 /* ================= 啟動 ================= */
 async function init() {
+  loadLastUpdated();
   $('contactText').innerHTML = CONTACTS.map(c => `${esc(c.course)}：${esc(c.who)}（${esc(c.ext)}）`).join('<br>');
   try {
     const data = await loadData();
@@ -442,7 +484,7 @@ async function init() {
     $('deptChips').innerHTML = data.config.requiredDepts.map(d => `<span class="chip dept">${esc(d)}</span>`).join(' ');
 
     const yrs = data.records.map(r => r.year).filter(Boolean);
-    $('meta').innerHTML = `資料涵蓋 ${Math.min(...yrs)}–${Math.max(...yrs)} 年度，共 ${state.people.length} 位醫師的受訓紀錄<span class="sep">　｜　</span><span class="upd">更新時間 ${esc(data.generatedAt || '—')}</span>`;
+    $('meta').innerHTML = `資料涵蓋 ${Math.min(...yrs)}–${Math.max(...yrs)} 年度，共 ${state.people.length} 位醫師的受訓紀錄`;
 
     const q = $('q');
     q.disabled = false;
