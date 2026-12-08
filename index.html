@@ -49,7 +49,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a[aria-current="true"]{background:linear-gradient(180deg,#2F78DD,#1F5FBF);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:0 4px 14px rgba(31,95,191,.45)}
 
 /* ---------- 第一列：標題＋搜尋／升等規定／年度 ---------- */
-.row1{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.72fr) minmax(0,.74fr);gap:24px;align-items:stretch;margin-top:30px}
+.row1{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.07fr) minmax(200px,.34fr);gap:20px;align-items:end;margin-top:30px}
 .title{border-left:6px solid var(--blue);padding-left:20px;margin-bottom:22px}
 .title h1{margin:0;font-size:clamp(30px,2.9vw,48px);font-weight:900;letter-spacing:.06em;line-height:1.2;color:var(--navy)}
 .title p{margin:6px 0 0;font-size:clamp(16px,1.3vw,22px);color:var(--muted);letter-spacing:.08em}
@@ -66,19 +66,20 @@ button,input,select{font:inherit;color:inherit}
 .btn-primary:hover{filter:brightness(1.07)}
 .btn-primary:disabled{opacity:.6;cursor:default}
 
-.rule{padding:18px 22px;background:linear-gradient(180deg,#FFFBF5,#fff);transition:box-shadow .3s}
+.rule{margin-top:24px;padding:18px 26px;display:flex;align-items:center;gap:16px 34px;background:linear-gradient(90deg,#FFF8EE,#fff 60%);border-left:5px solid var(--orange);transition:box-shadow .3s}
+.rule-body{display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;min-width:0}
 .rule.flash{box-shadow:0 0 0 4px var(--orange)}
-.rule h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:19px;color:var(--orange-ink)}
+.rule h2{display:flex;align-items:center;gap:10px;margin:0;font-size:20px;color:var(--orange-ink);white-space:nowrap;flex:none}
 .rule h2 .ic{font-size:24px;color:#fff;background:var(--orange);border-radius:50%;padding:3px;stroke-width:2.4}
-.rule p{margin:0 0 8px;font-size:15px;color:#3D4762}
-.rule ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rule p{margin:0;font-size:15px;color:#3D4762}
+.rule ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
 .rule li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
 .rule li .ic{font-size:20px;color:var(--navy)}
-.rule .depts{margin-top:10px;padding-top:10px;border-top:1px dashed var(--orange-line);font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rule .depts{flex-basis:100%;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip{display:inline-block;padding:1px 10px;border-radius:999px;background:#fff;border:1px solid var(--orange-line);color:var(--orange-ink);font-size:13px}
 
-.years{border-left:1px solid var(--line);padding:6px 0 0 26px;display:flex;flex-direction:column;justify-content:center}
-.years h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:18px;color:var(--navy)}
+.years{grid-column:2/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:12px 20px;min-height:76px}
+.years h2{display:flex;align-items:center;gap:10px;margin:0;font-size:18px;color:var(--navy);white-space:nowrap}
 .years h2 .ic{font-size:22px}
 .yearpick{display:flex;flex-wrap:wrap;gap:7px}
 .yearpick button{min-width:46px;padding:5px 11px;border:1px solid #CBD5E4;background:#fff;border-radius:999px;color:var(--ink);font-size:15px;cursor:pointer}
@@ -93,7 +94,7 @@ button,input,select{font:inherit;color:inherit}
 .avatar{flex:none;width:84px;height:84px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;color:var(--navy)}
 .avatar .ic{font-size:46px;stroke-width:1.5}
 .p-id{min-width:0;flex:1}
-.p-id h3{margin:0;font-size:28px;font-weight:900;color:var(--navy);letter-spacing:.04em;line-height:1.25}
+.p-id h3{white-space:nowrap;margin:0;font-size:28px;font-weight:900;color:var(--navy);letter-spacing:.04em;line-height:1.25}
 .p-id h3 small{font-size:20px;font-weight:700;margin-left:8px}
 .p-facts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:4px;color:var(--muted);font-size:15px}
 .p-facts span{display:inline-flex;align-items:center;gap:6px}
@@ -206,9 +207,9 @@ footer .updated:empty{display:none}
 
 /* ---------- 響應式 ---------- */
 @media (max-width:1280px){
-  .row1{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .row1 .hero-copy{grid-column:1/-1}
-  .years{border-left:0;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .row1{grid-template-columns:1fr}
+  .years{grid-column:auto}
+  .rule{flex-direction:column;align-items:flex-start}
   .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .row2 .person{grid-column:1/-1}
 }
@@ -249,6 +250,8 @@ footer .updated:empty{display:none}
   .ratio .donut{width:96px;height:96px}
   .ratio .donut b{font-size:20px}
   .roster{padding:18px 14px}
+  .rule{padding:16px 18px}
+  .rule .depts{padding-left:0;border-left:0;padding-top:8px;border-top:1px dashed var(--orange-line);width:100%}
   .seg{display:flex;width:100%}
   .seg button{flex:1;padding:7px 6px;font-size:14px}
   .field{flex:1 1 40%;min-width:0}.field select{min-width:0;width:100%}
@@ -311,17 +314,7 @@ footer .updated:empty{display:none}
       </form>
     </div>
 
-    <section class="rule card" id="rule" aria-labelledby="ruleTitle">
-      <h2 id="ruleTitle"><svg class="ic"><use href="#i-info"/></svg>升等規定</h2>
-      <p>依據教師培育中心醫師升等規範，升任<strong>專任主治醫師</strong>需具備以下兩項受訓資格：</p>
-      <ul id="ruleCourses">
-        <li><svg class="ic"><use href="#i-checkbox"/></svg>OSCE考官培訓工作坊</li>
-        <li><svg class="ic"><use href="#i-checkbox"/></svg>一般醫學臨床教師資格</li>
-      </ul>
-      <div class="depts" id="deptChips" hidden></div>
-    </section>
-
-    <section class="years" aria-labelledby="yearTitle">
+    <section class="years card" aria-labelledby="yearTitle">
       <h2 id="yearTitle"><svg class="ic"><use href="#i-cal"/></svg>年度篩選</h2>
       <div class="yearpick" role="group" aria-label="依受訓年度篩選" id="yearPick"></div>
     </section>
@@ -377,6 +370,18 @@ footer .updated:empty{display:none}
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="rule card" id="rule" aria-labelledby="ruleTitle">
+    <h2 id="ruleTitle"><svg class="ic"><use href="#i-info"/></svg>升等規定</h2>
+    <div class="rule-body">
+      <p>依據教師培育中心醫師升等規範，升任<strong>專任主治醫師</strong>需具備以下兩項受訓資格：</p>
+      <ul id="ruleCourses">
+        <li><svg class="ic"><use href="#i-checkbox"/></svg>OSCE考官培訓工作坊</li>
+        <li><svg class="ic"><use href="#i-checkbox"/></svg>一般醫學臨床教師資格</li>
+      </ul>
+      <div class="depts" id="deptChips" hidden></div>
     </div>
   </section>
 </main>
@@ -629,7 +634,10 @@ function setupNav() {
   });
   const onScroll = () => {
     const roster = $('roster');
-    mark(!roster.hidden && roster.getBoundingClientRect().top < window.innerHeight * 0.45 ? 'roster' : 'top');
+    const rule = $('rule');
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    mark(atBottom || rule.getBoundingClientRect().top < window.innerHeight * 0.5 ? 'rule'
+      : !roster.hidden && roster.getBoundingClientRect().top < window.innerHeight * 0.45 ? 'roster' : 'top');
   };
   window.addEventListener('scroll', onScroll, { passive: true });
 }
