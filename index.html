@@ -537,7 +537,11 @@ function filtered() {
   });
 }
 const yrCell = list => list.length ? list.map(x => `<span class="yr num">${x.year}</span>`).join('') : '<span class="no">—</span>';
-const statusCell = p => p.both
+// 完成狀態只計算升等規定適用部門（內、外、婦、兒、急診等大科）；其他科別不需完成，顯示「—」
+const statusText = p => !p.inScope ? '—' : p.both ? '兩項皆完成' : '尚未完成';
+const statusCell = p => !p.inScope
+  ? `<span class="no" title="非升等規定適用部門，不需完成">—</span>`
+  : p.both
   ? `<span class="status ok"><span class="st">${icon('check')}</span>兩項皆完成</span>`
   : `<span class="status miss"><span class="st">!</span>尚未完成</span>`;
 
@@ -589,7 +593,7 @@ function setYear(y) {
 function exportCSV() {
   const head = ['姓名', '人事號', '大部門', '部門', '職稱', 'OSCE考官培訓工作坊(年度)', '一般醫學臨床教師資格(年度)', '完成狀態'];
   const rows = filtered().map(p => [p.name, p.id, p.division, p.dept, p.title,
-    p.osce.map(x => x.year).join('、'), p.gen.map(x => x.year).join('、'), p.both ? '兩項皆完成' : '尚未完成']);
+    p.osce.map(x => x.year).join('、'), p.gen.map(x => x.year).join('、'), statusText(p)]);
   const csv = [head, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
